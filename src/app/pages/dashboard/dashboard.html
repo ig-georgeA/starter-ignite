@@ -1,0 +1,75 @@
+<div class="dashboard">
+  <h1 class="page-title">Dashboard</h1>
+
+  <!-- Stat Cards -->
+  <section class="stat-grid">
+    @for (stat of stats(); track stat.label) {
+      <igx-card class="stat-card">
+        <igx-card-header>
+          <div igxCardHeaderTitle class="stat-header">
+            <igx-icon class="stat-icon">{{ stat.icon }}</igx-icon>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        </igx-card-header>
+        <igx-card-content>
+          <div class="stat-body">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-delta" [class.positive]="stat.positive" [class.negative]="!stat.positive">
+              <igx-icon>{{ stat.positive ? 'arrow_upward' : 'arrow_downward' }}</igx-icon>
+              {{ stat.delta }}
+            </span>
+          </div>
+        </igx-card-content>
+      </igx-card>
+    }
+  </section>
+
+  <div class="bottom-row">
+    <!-- Recent Activity -->
+    <igx-card class="activity-card">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Recent Activity</h3>
+        <span igxCardHeaderSubtitle>Latest events across your platform</span>
+      </igx-card-header>
+      <igx-card-content>
+        <igx-list>
+          @for (item of activities(); track item.id) {
+            <igx-list-item>
+              <igx-avatar igxListThumbnail [initials]="item.initials" shape="circle"></igx-avatar>
+              <span igxListLine><strong>{{ item.name }}</strong> {{ item.action }}</span>
+              <span igxListLineSubTitle>{{ item.time }}</span>
+              <igx-badge igxListAction [type]="item.status"></igx-badge>
+            </igx-list-item>
+          }
+        </igx-list>
+      </igx-card-content>
+    </igx-card>
+
+    <!-- Quotas -->
+    <igx-card class="quota-card">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Team Quotas</h3>
+        <span igxCardHeaderSubtitle>Current period progress</span>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="quota-list">
+          @for (quota of quotas(); track quota.label) {
+            <div class="quota-item">
+              <div class="quota-header">
+                <span class="quota-label">{{ quota.label }}</span>
+                <span class="quota-pct">{{ quota.value }}%</span>
+              </div>
+              <igx-linear-bar
+                [value]="quota.value"
+                [max]="100"
+                [type]="quota.type"
+                [animate]="true"
+                [textVisibility]="false">
+              </igx-linear-bar>
+            </div>
+          }
+        </div>
+      </igx-card-content>
+    </igx-card>
+  </div>
+</div>

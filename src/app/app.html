@@ -1,0 +1,64 @@
+<div class="app-shell">
+  <igx-nav-drawer
+    #drawer
+    [isOpen]="drawerOpen()"
+    [pin]="isDesktop()"
+    [pinThreshold]="1024"
+    [miniWidth]="'64px'"
+    [width]="'240px'">
+
+    <ng-template igxDrawer>
+      <nav class="drawer-nav">
+        <div class="drawer-header">
+          <igx-icon class="app-logo-icon">bolt</igx-icon>
+          <span class="app-name">Ignite UI</span>
+        </div>
+        @for (item of navItems; track item.route) {
+          <a igxDrawerItem
+             igxRipple
+             [routerLink]="item.route"
+             routerLinkActive="igx-nav-drawer__item--active">
+            <igx-icon>{{ item.icon }}</igx-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    </ng-template>
+
+    <ng-template igxDrawerMini>
+      <nav class="drawer-mini-nav">
+        @for (item of navItems; track item.route) {
+          <a igxDrawerItem
+             igxRipple
+             [routerLink]="item.route"
+             routerLinkActive="igx-nav-drawer__item--active"
+             [title]="item.label">
+            <igx-icon>{{ item.icon }}</igx-icon>
+          </a>
+        }
+      </nav>
+    </ng-template>
+
+  </igx-nav-drawer>
+
+  <div class="main-content">
+    <header class="app-toolbar">
+      <button igxIconButton="flat" igxRipple (click)="drawer.toggle()">
+        <igx-icon>menu</igx-icon>
+      </button>
+      <span class="toolbar-title">Ignite UI Starter</span>
+      <div class="toolbar-actions">
+        <button igxIconButton="flat"
+                igxRipple
+                (click)="toggleDarkMode()"
+                [title]="darkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+          <igx-icon>{{ darkMode() ? 'light_mode' : 'dark_mode' }}</igx-icon>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

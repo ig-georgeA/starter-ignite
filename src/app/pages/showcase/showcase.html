@@ -1,0 +1,147 @@
+<div class="showcase">
+  <h1 class="page-title">Components Showcase</h1>
+  <p class="page-subtitle">A tour of Ignite UI for Angular UI components.</p>
+
+  <igx-tabs>
+
+    <!-- ── Tab 1: Chips & Avatars ─────────────────────────────────────── -->
+    <igx-tab-item>
+      <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>label</igx-icon>
+        <span igxTabHeaderLabel>Chips &amp; Avatars</span>
+      </igx-tab-header>
+      <igx-tab-content>
+        <div class="tab-section">
+
+          <div class="section-block">
+            <h3 class="section-heading">Tags (removable chips)</h3>
+            <igx-chips-area>
+              @for (tag of tags(); track tag) {
+                <igx-chip [removable]="true" [selectable]="true" (remove)="removeTag(tag)">
+                  {{ tag }}
+                </igx-chip>
+              }
+            </igx-chips-area>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-heading">Team Members</h3>
+            <div class="avatar-row">
+              @for (member of team(); track member.id) {
+                <div class="avatar-card">
+                  <div class="avatar-wrap">
+                    <igx-avatar [initials]="member.initials" shape="circle" size="large"></igx-avatar>
+                    <igx-badge igxAvatarBadge type="success" icon="check"></igx-badge>
+                  </div>
+                  <span class="avatar-name">{{ member.name }}</span>
+                  <span class="avatar-role">{{ member.role }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+        </div>
+      </igx-tab-content>
+    </igx-tab-item>
+
+    <!-- ── Tab 2: Accordion ──────────────────────────────────────────── -->
+    <igx-tab-item>
+      <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>view_list</igx-icon>
+        <span igxTabHeaderLabel>Accordion</span>
+      </igx-tab-header>
+      <igx-tab-content>
+        <div class="tab-section">
+          <igx-accordion [singleBranchExpand]="true">
+
+            <igx-expansion-panel>
+              <igx-expansion-panel-header>
+                <igx-expansion-panel-title>
+                  <igx-icon>widgets</igx-icon> UI Components
+                </igx-expansion-panel-title>
+                <igx-expansion-panel-description>Forms, layout, and data display</igx-expansion-panel-description>
+              </igx-expansion-panel-header>
+              <igx-expansion-panel-body>
+                Ignite UI for Angular ships over 60 UI components covering inputs, pickers, calendars, chips,
+                tabs, navigation drawers, cards, lists, trees, carousels, progress bars, and more — all styled
+                with a customisable Material/Fluent/Bootstrap/Indigo design system.
+              </igx-expansion-panel-body>
+            </igx-expansion-panel>
+
+            <igx-expansion-panel>
+              <igx-expansion-panel-header>
+                <igx-expansion-panel-title>
+                  <igx-icon>table_view</igx-icon> Data Grids
+                </igx-expansion-panel-title>
+                <igx-expansion-panel-description>Flat, Tree, Hierarchical, Pivot, and Grid Lite</igx-expansion-panel-description>
+              </igx-expansion-panel-header>
+              <igx-expansion-panel-body>
+                Five specialised grid variants handle every tabular-data scenario: a lightweight read-only Grid Lite,
+                a full-featured Flat Grid with editing, grouping, and export, a Tree Grid for hierarchical data with
+                a single schema, a Hierarchical Grid for multi-level schemas, and a Pivot Grid for drag-and-drop
+                analytics.
+              </igx-expansion-panel-body>
+            </igx-expansion-panel>
+
+            <igx-expansion-panel>
+              <igx-expansion-panel-header>
+                <igx-expansion-panel-title>
+                  <igx-icon>palette</igx-icon> Theming System
+                </igx-expansion-panel-title>
+                <igx-expansion-panel-description>Palette, typography, elevations, and component tokens</igx-expansion-panel-description>
+              </igx-expansion-panel-header>
+              <igx-expansion-panel-body>
+                The Sass theming system is built on four pillars — palette, typography, elevations, and per-component
+                design token schemas. Use the Ignite UI Theming MCP server to generate production-ready Sass code
+                from a simple colour choice, then fine-tune individual component tokens without touching framework
+                internals.
+              </igx-expansion-panel-body>
+            </igx-expansion-panel>
+
+          </igx-accordion>
+        </div>
+      </igx-tab-content>
+    </igx-tab-item>
+
+    <!-- ── Tab 3: Buttons ───────────────────────────────────────────── -->
+    <igx-tab-item>
+      <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>touch_app</igx-icon>
+        <span igxTabHeaderLabel>Buttons</span>
+      </igx-tab-header>
+      <igx-tab-content>
+        <div class="tab-section">
+
+          <div class="section-block">
+            <h3 class="section-heading">Text Buttons</h3>
+            <div class="button-row">
+              <button igxButton="flat"     igxRipple>Flat</button>
+              <button igxButton="raised"   igxRipple>Raised</button>
+              <button igxButton="outlined" igxRipple>Outlined</button>
+              <button igxButton="fab"      igxRipple><igx-icon>add</igx-icon></button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-heading">Icon Buttons</h3>
+            <div class="button-row">
+              <button igxIconButton="flat"      igxRipple><igx-icon>edit</igx-icon></button>
+              <button igxIconButton="outlined"  igxRipple><igx-icon>delete</igx-icon></button>
+              <button igxIconButton="contained" igxRipple><igx-icon>save</igx-icon></button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="section-heading">Disabled State</h3>
+            <div class="button-row">
+              <button igxButton="raised"   igxRipple [disabled]="true">Disabled Raised</button>
+              <button igxIconButton="contained" igxRipple [disabled]="true"><igx-icon>lock</igx-icon></button>
+            </div>
+          </div>
+
+        </div>
+      </igx-tab-content>
+    </igx-tab-item>
+
+  </igx-tabs>
+</div>

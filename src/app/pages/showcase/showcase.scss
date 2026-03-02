@@ -1,0 +1,76 @@
+.showcase {
+  padding: 24px;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ig-gray-900);
+  margin: 0 0 8px;
+}
+
+.page-subtitle {
+  font-size: 0.875rem;
+  color: var(--ig-gray-600);
+  margin: 0 0 24px;
+}
+
+// ── Tab content ────────────────────────────────────────────────────────────
+.tab-section {
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ig-gray-800);
+  margin: 0;
+}
+
+// ── Avatar row ─────────────────────────────────────────────────────────────
+.avatar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.avatar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
+}
+
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ig-gray-900);
+}
+
+.avatar-role {
+  font-size: 0.75rem;
+  color: var(--ig-gray-600);
+}
+
+// ── Button row ─────────────────────────────────────────────────────────────
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

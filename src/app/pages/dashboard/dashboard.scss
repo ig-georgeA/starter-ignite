@@ -1,0 +1,118 @@
+.dashboard {
+  padding: 24px;
+  max-width: 1400px;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ig-gray-900);
+  margin: 0 0 24px;
+}
+
+// ── Stat cards ─────────────────────────────────────────────────────────────
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--ig-surface-500);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  color: var(--ig-primary-500);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--ig-gray-700);
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ig-gray-900);
+}
+
+.stat-delta {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  igx-icon {
+    font-size: 1rem !important;
+  }
+
+  &.positive {
+    color: var(--ig-success-500);
+  }
+
+  &.negative {
+    color: var(--ig-error-500);
+  }
+}
+
+// ── Bottom row ─────────────────────────────────────────────────────────────
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activity-card,
+.quota-card {
+  background: var(--ig-surface-500);
+}
+
+// ── Quota ──────────────────────────────────────────────────────────────────
+.quota-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 0;
+}
+
+.quota-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quota-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quota-label {
+  font-size: 0.875rem;
+  color: var(--ig-gray-800);
+  font-weight: 500;
+}
+
+.quota-pct {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ig-primary-500);
+}

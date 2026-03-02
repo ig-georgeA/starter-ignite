@@ -1,0 +1,73 @@
+@use 'igniteui-angular/theming' as *;
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* autoprefixer grid: on */
+
+// ── Light palette ──────────────────────────────────────────────────────────
+$primary-color: #1565C0;
+$secondary-color: #F57C00;
+
+$app-light-palette: palette(
+  $primary: $primary-color,
+  $secondary: $secondary-color,
+  $surface: #FAFAFA
+);
+
+// ── Dark palette ───────────────────────────────────────────────────────────
+$app-dark-palette: palette(
+  $primary: $primary-color,
+  $secondary: $secondary-color,
+  $surface: #121212
+);
+
+// ── Core reset & typography ────────────────────────────────────────────────
+@include core();
+@include typography(
+  $font-family: "'Mulish', sans-serif",
+  $type-scale: $material-type-scale
+);
+
+// ── Heading font override (Bitter) ─────────────────────────────────────────
+// Scoped inside .ig-typography (applied to <body>) to match mixin specificity
+.ig-typography {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bitter', serif;
+  }
+}
+
+// ── Light theme (default) ──────────────────────────────────────────────────
+@include theme(
+  $palette: $app-light-palette,
+  $schema: $light-material-schema
+);
+
+// ── Dark theme (toggled via .dark-theme class on <body>) ───────────────────
+.dark-theme {
+  @include theme(
+    $palette: $app-dark-palette,
+    $schema: $dark-material-schema
+  );
+}
+
+// ── Global layout ──────────────────────────────────────────────────────────
+*,
+
+:root {
+  --igx-icon-font-family: 'Material Icons';
+}
+
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+igx-icon {
+  font-family: 'Material Icons Outlined';
+}

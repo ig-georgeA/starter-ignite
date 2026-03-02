@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  height: 100%;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  height: 64px;
+  background: var(--ig-surface-500);
+  border-bottom: 1px solid var(--ig-gray-200);
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px hsl(from var(--ig-gray-500) h s l / 0.1);
+}
+
+.toolbar-title {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ig-gray-900);
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-content {
+  flex: 1;
+  overflow: auto;
+  background: var(--ig-gray-100);
+}
+
+// ── Drawer styles ──────────────────────────────────────────────────────────
+.drawer-nav,
+.drawer-mini-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px 24px;
+  border-bottom: 1px solid var(--ig-gray-200);
+  margin-bottom: 8px;
+}
+
+.app-logo-icon {
+  color: var(--ig-primary-500);
+  font-size: 2rem !important;
+}
+
+.app-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ig-primary-500);
+}

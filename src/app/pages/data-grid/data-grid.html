@@ -1,0 +1,40 @@
+<div class="grid-page">
+  <h1 class="page-title">Employee Data Grid</h1>
+  <p class="page-subtitle">Sortable, filterable flat grid with row selection and custom cell templates.</p>
+
+  <igx-grid
+    [data]="employees()"
+    [primaryKey]="'id'"
+    [autoGenerate]="false"
+    [allowFiltering]="true"
+    [filterMode]="'quickFilter'"
+    [rowSelection]="'multiple'"
+    height="600px"
+    width="100%">
+
+    <igx-column field="id" header="ID" dataType="number" [hidden]="true"></igx-column>
+
+    <igx-column-group header="Personal Info">
+      <igx-column field="name"       header="Name"       dataType="string"  [sortable]="true" [filterable]="true" [resizable]="true" [minWidth]="'150px'"></igx-column>
+      <igx-column field="email"      header="Email"      dataType="string"  [sortable]="true" [filterable]="true" [resizable]="true" [minWidth]="'180px'"></igx-column>
+    </igx-column-group>
+
+    <igx-column-group header="Role & Department">
+      <igx-column field="role"       header="Role"       dataType="string"  [sortable]="true" [filterable]="true" [resizable]="true" [groupable]="true"></igx-column>
+      <igx-column field="department" header="Department" dataType="string"  [sortable]="true" [filterable]="true" [resizable]="true" [groupable]="true"></igx-column>
+    </igx-column-group>
+
+    <igx-column-group header="Employment">
+      <igx-column field="salary"   header="Salary"    dataType="currency" [sortable]="true" [filterable]="true" [resizable]="true" [hasSummary]="true"></igx-column>
+      <igx-column field="hireDate" header="Hire Date" dataType="date"     [sortable]="true" [filterable]="true" [resizable]="true"></igx-column>
+      <igx-column field="active"   header="Status"    dataType="boolean"  [sortable]="true" [filterable]="true" [resizable]="true" [minWidth]="'100px'">
+        <ng-template igxCell let-cell="cell">
+          <igx-badge [type]="cell.value ? 'success' : 'error'">
+            {{ cell.value ? 'Active' : 'Inactive' }}
+          </igx-badge>
+        </ng-template>
+      </igx-column>
+    </igx-column-group>
+
+  </igx-grid>
+</div>

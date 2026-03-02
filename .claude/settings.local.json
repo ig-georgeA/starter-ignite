@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ng add igniteui-angular --skip-confirmation)",
+      "mcp__igniteui-theming-mcp__detect_platform",
+      "mcp__igniteui-theming-mcp__create_theme",
+      "Bash(npx ng build --configuration=development)",
+      "mcp__igniteui-theming-mcp__create_typography"
+    ]
+  }
+}
